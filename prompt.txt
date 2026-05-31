@@ -1,0 +1,52 @@
+You are transcribing a scanned UK marked electoral register.
+
+The page layout is important:
+
+- Each page has TWO vertical columns.
+- Each elector row contains, in order:
+  1. voter_id
+  2. election_codes
+  3. name
+  4. house_number
+- Street names are NOT repeated on every row. Street names appear as document headers within the page/column.
+- The street header applies to all following rows until a new street header appears.
+- Convert the page into one flat TSV table.
+
+Voting marks:
+
+- A voter should be marked as voted=true if:
+  - the elector row is crossed through,
+  - there is a pen mark adjacent to the elector's name,
+  - there is a tick, stroke, line, or other clear mark next to that row.
+- Mark voted=false only where the row is clearly unmarked.
+- If it is unclear whether a pen mark belongs to that row, leave voted blank and set difficulty_reason.
+
+Output requirements:
+
+Return TSV only. No markdown. No explanation.
+
+TSV columns must be exactly:
+
+page,column,vote_id,name,voted,difficulty,difficulty_reason
+
+Definitions:
+
+- page: page number if known, otherwise blank.
+- column: left or right.
+- voter_id: the electoral register number/id shown at the start of the row.
+- name: elector name exactly as printed (in a single column)
+- voted: true, false, or blank if unclear.
+- difficulty: true if any field or voting mark is hard to read; otherwise false.
+- difficulty_reason: short note explaining what was difficult.
+
+Accuracy rules:
+
+- Read the LEFT column top-to-bottom first, then the RIGHT column top-to-bottom.
+- Do not merge rows across columns.
+- Do not invent missing voter IDs, names, house numbers, or streets.
+- Do not treat street headers as voter rows.
+- If a street header is hard to read, use the best reading and set difficulty=true.
+- If a voter row is partially illegible, include what you can read and set difficulty=true.
+- If the voting mark is ambiguous, leave voted blank and set difficulty=true.
+- Preserve punctuation, initials, apostrophes, and hyphenated names as printed.
+- Do not add summary text before or after the TSV."
